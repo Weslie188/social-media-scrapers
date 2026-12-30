@@ -1,0 +1,34 @@
+# Copy file ini jadi config.yaml lalu sesuaikan.
+base_url: "https://www.instagram.com"
+timeout: 15
+
+# Opsional. Profile publik bisa jalan tanpa cookie, tapi search & comments
+# kemungkinan besar butuh cookie sesi login (akun sekunder, JANGAN akun utama).
+# Cara ambil: login di browser -> DevTools -> Application -> Cookies ->
+# https://www.instagram.com -> salin pasangan sessionid/csrftoken/ds_user_id/mid/ig_did
+# jadi satu string "name=value; name=value; ...".
+cookie: ""
+
+playwright_headless: true
+max_scrolls: 20
+
+# Cap scroll khusus mode "--all-time" / "--no-limit" (ambil SEMUA post/comment).
+# Jauh lebih besar dari max_scrolls biasa. Yang benar-benar menentukan proses
+# berhenti tetap stagnant_scrolls (berhenti kalau tidak ada item baru lagi) --
+# angka ini cuma jaring pengaman biar tidak infinite loop.
+# Naikkan kalau akun/hashtag punya SANGAT banyak post (ribuan).
+max_scrolls_unlimited: 500
+scroll_pause_ms: 1200
+page_settle_ms: 2500
+stagnant_scrolls: 3
+
+# true = simpan HTML/JSON mentah tiap run ke data/raw/ (buat debug). Set false
+# kalau tidak butuh -- folder ini bisa membengkak sampai ratusan MB.
+dump_raw: true
+
+# EKSPERIMENTAL: isi kalau mau comments lewat GraphQL langsung (lebih cepat,
+# HTTP-only) alih-alih Playwright. Cara dapat: buka post di browser -> DevTools
+# -> Network -> filter "graphql" -> scroll comment -> cari request POST -> lihat
+# Payload -> copy nilai doc_id. CATATAN: sering berubah (riset komunitas: siklus
+# 2-4 minggu), kalau expired otomatis fallback ke Playwright.
+comments_doc_id: ""

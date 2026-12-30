@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+venv/
+.DS_Store
+
+# credentials and sessions
+config.yaml
+accounts*.db
+accounts.json
+*storage_state*.json
+.env
+
+# scraped data and progress
+output/
+data/
+*checkpoint*.json
+*.csv

@@ -1,0 +1,27 @@
+# Copy file ini jadi config.yaml lalu sesuaikan.
+base_url: "https://www.threads.net"
+timeout: 15
+
+# Opsional: isi kalau HTTP-only kurang hasil dan butuh fallback Playwright login.
+cookie: ""
+
+playwright_headless: true
+max_scrolls: 40
+stagnant_scrolls: 30
+scroll_pause_ms: 2000
+page_settle_ms: 4000
+
+# true = jangan pernah fallback ke Playwright, murni HTTP + __NEXT_DATA__
+# CATATAN: untuk search, hasil HTTP-only akan selalu KOSONG karena halaman
+# search Threads tidak SSR (terkonfirmasi dari investigasi __NEXT_DATA__).
+# Jangan aktifkan true kalau tujuannya search keyword.
+http_only: false
+
+# true (default) = skip percobaan HTTP-first untuk search, langsung Playwright.
+# Search Threads terbukti tidak SSR jadi HTTP-first selalu gagal/kosong --
+# skip ini menghemat beberapa detik per run. Set false kalau suatu saat
+# Threads mengubah search jadi SSR lagi (Meta sering ubah tanpa pemberitahuan).
+skip_http_for_search: true
+
+# true = simpan HTML + JSON payload mentah tiap run ke data/raw/ (buat debug)
+dump_raw: true
